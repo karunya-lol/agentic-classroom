@@ -1,0 +1,33 @@
+# Secrets & environment
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Local data & databases (keep folder placeholders only)
+data/notes/*
+!data/notes/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/db/*
+!data/db/.gitkeep
+*.db
+*.sqlite
+*.sqlite3
+*.jsonl
+
+# OS & editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
