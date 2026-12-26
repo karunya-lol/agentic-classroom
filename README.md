@@ -33,10 +33,22 @@ agentic-classroom/
 └── tests/               # Tests
 ```
 
-## Quick Start (Step 1)
-Verify that the config loads correctly (no extra packages needed yet):
+## Quick Start
+Install dependencies in a virtual environment:
 ```bash
-python3 -m src.config
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+```
+
+**Step 1** — Verify that the config loads correctly:
+```bash
+.venv/bin/python -m src.config
+```
+
+**Step 2** — Load a PDF and split it into overlapping chunks (add `--save` to write JSON to `data/processed/`):
+```bash
+.venv/bin/python -m src.ingestion.pdf_loader path/to/your_notes.pdf
+.venv/bin/python -m unittest discover -s tests -v
 ```
 
 ## Roadmap
