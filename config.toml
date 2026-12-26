@@ -1,5 +1,6 @@
 # Agentic Classroom — Config
-# Change your LLM provider, model, embedding model, and cost limits here.
+# Single source of truth for LLM defaults, per-agent overrides, multi-agent limits,
+# embeddings, RAG, whiteboard/voice, and paths.
 # Keep API keys in `.env` (never in this file).
 
 [llm]
@@ -7,7 +8,7 @@
 # Alternatives: "groq" (free tier, OpenAI-compatible) or "ollama" (local, needs more RAM).
 provider = "gemini"
 model = "gemini-3.5-flash-lite"  # Fast, lightweight default for normal turns
-strong_model = "gemini-3.8-flash"  # Stronger free-tier model for hard doubts & written answers
+strong_model = "gemini-3.8-flash"  # Stronger model for hard doubts & written answers
 api_key_env = "GEMINI_API_KEY"  # Stored in `.env`, never in this file
 temperature = 0.2
 max_output_tokens = 400
@@ -17,6 +18,41 @@ output_cost_per_1m = 0.0
 # Optional: set base_url only for OpenAI-compatible providers (e.g. Groq) or local Ollama
 # base_url = "https://api.groq.com/openai/v1"
 
+# Optional per-agent overrides: spread API load across DIFFERENT providers (e.g. Gemini + Groq)
+# and match each agent's role. Uncomment any block you want to override.
+#
+# [llm.agents.teacher]
+# provider = "gemini"
+# model = "gemini-3.8-flash"
+# api_key_env = "GEMINI_API_KEY"
+#
+# [llm.agents.classmate]
+# provider = "groq"
+# model = "llama-3.3-70b-versatile"
+# api_key_env = "GROQ_API_KEY"
+# base_url = "https://api.groq.com/openai/v1"
+#
+# [llm.agents.examiner]
+# provider = "gemini"
+# model = "gemini-3.5-flash-lite"
+# api_key_env = "GEMINI_API_KEY"
+#
+# [llm.agents.mentor]
+# provider = "groq"
+# model = "llama-3.1-8b-instant"
+# api_key_env = "GROQ_API_KEY"
+# base_url = "https://api.groq.com/openai/v1"
+#
+# [llm.agents.planner]
+# provider = "gemini"
+# model = "gemini-3.5-flash-lite"
+# api_key_env = "GEMINI_API_KEY"
+
+[multi_agent]
+max_review_rounds = 2       # Hard cap on agent-to-agent discussion rounds per turn
+show_internal_debate = true # Show live agent-to-agent messages in the group chat UI
+fallback_provider = ""      # Optional backup provider name on HTTP 429 rate limits
+
 [embeddings]
 # Chroma's built-in ONNX runtime for all-MiniLM-L6-v2 (free, local, no PyTorch needed)
 provider = "local-onnx"
@@ -25,11 +61,17 @@ model = "all-MiniLM-L6-v2"
 [rag]
 chunk_size = 500
 chunk_overlap = 50
-top_k_chunks = 4  # Cost rule: send only 3-4 relevant chunks
+top_k_chunks = 4  # Grounding & cost rule: send only 3-4 relevant chunks
 
 [session]
 recent_messages_window = 6
 reteach_score_threshold = 0.60  # Below 60%: teach again in a different way
+
+[whiteboard]
+style = "handdrawn"        # "handdrawn" (Mermaid handDrawn + Rough.js) or "clean"
+font = "Kalam"             # Free Google Font for teacher handwriting feel
+accent_color = "#D97757"   # Claude-inspired warm orange/terracotta accent
+voice_enabled = true       # Free browser Web Speech API synthesis/recognition
 
 [paths]
 notes_dir = "data/notes"
